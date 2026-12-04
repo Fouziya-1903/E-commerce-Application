@@ -617,3 +617,14 @@
 {"level":"error","message":"itemQty is not defined","method":"POST","service":"request-logging","stack":"Error: itemQty is not defined\n    at OrderRepository.placeOrder (file:///C:/Users/Asus/Desktop/E-commerce-Application/src/features/order/order.repository.js:71:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async OrderController.placeOrder (file:///C:/Users/Asus/Desktop/E-commerce-Application/src/features/order/order.controller.js:11:37)","url":"/api/orders"}
 {"level":"info","message":"/api/orders - undefined","service":"request-logging"}
 {"level":"error","message":"Transaction Aborted: Insufficient stock for product id 6a29c081ad19f07247a53412","method":"POST","service":"request-logging","stack":"Error: Transaction Aborted: Insufficient stock for product id 6a29c081ad19f07247a53412\n    at file:///C:/Users/Asus/Desktop/E-commerce-Application/src/features/order/order.repository.js:42:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async ClientSession.withTransaction (C:\\Users\\Asus\\Desktop\\E-commerce-Application\\node_modules\\mongodb\\lib\\sessions.js:568:30)\n    at async OrderRepository.placeOrder (file:///C:/Users/Asus/Desktop/E-commerce-Application/src/features/order/order.repository.js:16:13)\n    at async OrderController.placeOrder (file:///C:/Users/Asus/Desktop/E-commerce-Application/src/features/order/order.controller.js:11:37)","url":"/api/orders"}
+{"level":"info","message":"/api/products/6a29c081ad19f07247a53412 - undefined","service":"request-logging"}
+{"level":"info","message":"/api/products/rate - {\"userId\":\"6a2fa9f99e8cdd21e45ea4e8\",\"productId\":\"6a29c081ad19f07247a53412\",\"ratings\":5}","service":"request-logging"}
+{"level":"info","message":"/api/products/6a29c081ad19f07247a53412 - undefined","service":"request-logging"}
+{"level":"info","message":"/api/cart?productId=6a29c081ad19f07247a53412&quantity=2 - undefined","service":"request-logging"}
+{"level":"info","message":"/api/products - undefined","service":"request-logging"}
+{"level":"info","message":"/api/cart - undefined","service":"request-logging"}
+{"level":"info","message":"/api/cart?productId=6a2fb6aa4f9bd1c6844cb906&quantity=2 - undefined","service":"request-logging"}
+{"level":"info","message":"/api/cart - undefined","service":"request-logging"}
+{"level":"info","message":"/api/orders - undefined","service":"request-logging"}
+{"level":"info","message":"/api/like - {\"id\":\"6a2fb6aa4f9bd1c6844cb906\",\"type\":\"Product\"}","service":"request-logging"}
+{"level":"info","message":"/api/like?id=6a2fb6aa4f9bd1c6844cb906&type=Product - undefined","service":"request-logging"}
