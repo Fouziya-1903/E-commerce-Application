@@ -38,7 +38,7 @@ productRouter.post("/addCategory", jwtAuth, (req, res, next) => {
 productRouter.post(
   "/rate",
   jwtAuth,
-  validateObjectIds("body", "userId", "productId"),
+  validateObjectIds("body", "productId"),
   (req, res, next) => {
     productController.rateProduct(req, res, next);
   },

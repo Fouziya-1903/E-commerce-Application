@@ -108,7 +108,8 @@ export default class ProductController {
   };
 
   rateProduct = async (req, res, next) => {
-    const { userId, productId, ratings } = req.body;
+    const { userId } = req.userId;
+    const { productId, ratings } = req.body;
     const rating = Number(ratings);
 
     if (!Number.isFinite(rating) || rating < 1 || rating > 5) {

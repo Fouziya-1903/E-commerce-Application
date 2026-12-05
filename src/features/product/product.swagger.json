@@ -163,11 +163,10 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "userId": { "type": "string" },
                   "productId": { "type": "string" },
                   "ratings": { "type": "number", "minimum": 1, "maximum": 5 }
                 },
-                "required": ["userId", "productId", "ratings"]
+                "required": ["productId", "ratings"]
               }
             }
           }
