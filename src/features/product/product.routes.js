@@ -3,6 +3,7 @@ import ProductController from "./product.controller.js";
 import { upload } from "../../middlewares/fileUpload.middleware.js";
 import jwtAuth from "../../middlewares/jwt.middleware.js";
 import { validateObjectIds } from "../../middlewares/validateObjectId.middleware.js";
+import { requireRole } from "../../middlewares/role.middleware.js";
 
 export const productRouter = express.Router();
 const productController = new ProductController();
@@ -27,14 +28,20 @@ productRouter.get(
 productRouter.post(
   "/",
   jwtAuth,
+  requireRole("seller"),
   upload.single("imageUrl"),
   (req, res, next) => {
     productController.addProduct(req, res, next);
   },
 );
-productRouter.post("/addCategory", jwtAuth, (req, res, next) => {
-  productController.addCateory(req, res, next);
-});
+productRouter.post(
+  "/addCategory",
+  jwtAuth,
+  requireRole("seller"),
+  (req, res, next) => {
+    productController.addCateory(req, res, next);
+  },
+);
 productRouter.post(
   "/rate",
   jwtAuth,

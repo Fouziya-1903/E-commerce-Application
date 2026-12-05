@@ -80,6 +80,9 @@
           },
           "400": {
             "description": "Controller execution parsing exception thrown."
+          },
+          "403": {
+            "description": "Forbidden: only sellers can perform this action."
           }
         }
       }
@@ -148,6 +151,9 @@
           },
           "400": {
             "description": "Category item classification already exists on the collection schema validation guard."
+          },
+          "403": {
+            "description": "Forbidden: only sellers can perform this action."
           }
         }
       }
