@@ -49,6 +49,11 @@
                     "type": "string",
                     "description": "Comma-separated string elements (e.g. 'M,L,XL')"
                   },
+                  "inStock": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Units available"
+                  },
                   "imageUrl": {
                     "type": "string",
                     "format": "binary",

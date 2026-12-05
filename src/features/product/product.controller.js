@@ -23,19 +23,18 @@ export default class ProductController {
 
   addProduct = async (req, res, next) => {
     try {
-      const { name, desc, price, category, size } = req.body;
-
-      const safeDesc = desc ? desc : "";
-      const safeSize = size ? size.split(",") : [];
+      const { name, desc, price, category, size, inStock } = req.body;
 
       const productData = {
-        price: parseFloat(price),
         name: name,
-        size: safeSize,
+        desc: desc ? desc : "",
+        price: Number(price),
+        size: size ? size.split(",").map((s) => s.trim()) : [],
+        inStock: inStock !== undefined ? Number(inStock) : 0,
         imageUrl: req.file ? req.file.filename : "",
         category: category,
-        desc: safeDesc,
       };
+
       const productAdded = await this.productRepository.add(productData);
       res.status(201).json({
         success: true,
@@ -44,12 +43,7 @@ export default class ProductController {
       });
     } catch (err) {
       console.log(err);
-      next(
-        new ApplicationError(
-          "Something went wrong with add product in product controller",
-          400,
-        ),
-      );
+      next(err);
     }
   };
 

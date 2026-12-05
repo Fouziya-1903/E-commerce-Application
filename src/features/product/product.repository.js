@@ -50,6 +50,12 @@ export default class ProductRepository {
       return newProduct;
     } catch (err) {
       console.log(err);
+      if (err.name === "ValidationError") {
+        const message = Object.values(err.errors)
+          .map((e) => e.message)
+          .join(", ");
+        throw new ApplicationError(message, 400);
+      }
       throw new ApplicationError(
         "Something went wrong with add product in database",
         500,
