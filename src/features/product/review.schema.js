@@ -1,15 +1,28 @@
 import mongoose from "mongoose";
 
-export const reviewSchema = new mongoose.Schema({
+export const reviewSchema = new mongoose.Schema(
+  {
     product: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref:'Product'
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Product",
+      required: true,
     },
     user: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User'
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
     },
-    rating: Number
-});
+    rating: {
+      type: Number,
+      required: true,
+      min: [1, "Rating must be at least 1"],
+      max: [5, "Rating cannot be more than 5"],
+    },
+  },
+  { timestamps: true },
+);
 
-export const ReviewModel = new mongoose.model('Review', reviewSchema);
+// One review per user per product
+reviewSchema.index({ product: 1, user: 1 }, { unique: true });
+
+export const ReviewModel = mongoose.model("Review", reviewSchema);

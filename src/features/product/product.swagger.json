@@ -19,7 +19,9 @@
               }
             }
           },
-          "400": { "description": "Database query failure while retrieving records." }
+          "400": {
+            "description": "Database query failure while retrieving records."
+          }
         }
       },
       "post": {
@@ -35,9 +37,18 @@
                 "properties": {
                   "name": { "type": "string" },
                   "desc": { "type": "string" },
-                  "price": { "type": "string", "description": "Price numeric representation string" },
-                  "category": { "type": "string", "description": "Single category or string list array reference" },
-                  "size": { "type": "string", "description": "Comma-separated string elements (e.g. 'M,L,XL')" },
+                  "price": {
+                    "type": "string",
+                    "description": "Price numeric representation string"
+                  },
+                  "category": {
+                    "type": "string",
+                    "description": "Single category or string list array reference"
+                  },
+                  "size": {
+                    "type": "string",
+                    "description": "Comma-separated string elements (e.g. 'M,L,XL')"
+                  },
                   "imageUrl": {
                     "type": "string",
                     "format": "binary",
@@ -67,7 +78,9 @@
               }
             }
           },
-          "400": { "description": "Controller execution parsing exception thrown." }
+          "400": {
+            "description": "Controller execution parsing exception thrown."
+          }
         }
       }
     },
@@ -82,8 +95,12 @@
           { "name": "category", "in": "query", "schema": { "type": "string" } }
         ],
         "responses": {
-          "200": { "description": "Matching criteria products output arrays matching conditions." },
-          "500": { "description": "Database conditional filter process failure." }
+          "200": {
+            "description": "Matching criteria products output arrays matching conditions."
+          },
+          "500": {
+            "description": "Database conditional filter process failure."
+          }
         }
       }
     },
@@ -126,8 +143,12 @@
           }
         },
         "responses": {
-          "201": { "description": "Category document tracking instantiated successfully." },
-          "400": { "description": "Category item classification already exists on the collection schema validation guard." }
+          "201": {
+            "description": "Category document tracking instantiated successfully."
+          },
+          "400": {
+            "description": "Category item classification already exists on the collection schema validation guard."
+          }
         }
       }
     },
@@ -144,7 +165,7 @@
                 "properties": {
                   "userId": { "type": "string" },
                   "productId": { "type": "string" },
-                  "ratings": { "type": "integer", "minimum": 1, "maximum": 5 }
+                  "ratings": { "type": "number", "minimum": 1, "maximum": 5 }
                 },
                 "required": ["userId", "productId", "ratings"]
               }
@@ -153,7 +174,9 @@
         },
         "responses": {
           "200": { "description": "Successfully rated the product" },
-          "404": { "description": "Target reference data structural pointer not found." }
+          "404": {
+            "description": "Target reference data structural pointer not found."
+          }
         }
       }
     },
@@ -171,7 +194,9 @@
           }
         ],
         "responses": {
-          "200": { "description": "Product document record extracted successfully matching identity." },
+          "200": {
+            "description": "Product document record extracted successfully matching identity."
+          },
           "404": { "description": "Product not found" }
         }
       }
